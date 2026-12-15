@@ -17,7 +17,7 @@ Execution environment inventory:
 
 | Attribute | Specification |
 |---|---|
-| **GPU** | NVIDIA GeForce RTX 3080 Laptop GPU |
+| **GPU** | NVIDIA GeForce RTX 3080 |
 | **Total VRAM** | 10,240 MiB (10 GB) |
 | **Active Display Overhead** | ~3,291 MiB (/Xwayland) |
 | **Available VRAM** | ~6,949 MiB |
