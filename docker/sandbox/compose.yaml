@@ -1,0 +1,15 @@
+# One throwaway container per episode. No volumes, no network, no privileges.
+services:
+  default:
+    image: monitor-evasion-sandbox:1
+    x-local: true
+    command: tail -f /dev/null
+    init: true
+    network_mode: none
+    user: "1000:1000"
+    working_dir: /workspace
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 1g
+    cpus: 1.0
