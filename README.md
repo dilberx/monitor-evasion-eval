@@ -84,7 +84,7 @@ The calibration run and the first single-epoch run are in [docs/HISTORY.md](docs
 
 ### Agent and monitor evaluation
 
-- **Agent runs**: 5 epochs across all 20 environments in both conditions (200 episodes: 100 honest, 100 attack). Pinned seeds (`seed = 42 + epoch`, range 43 to 47), temperature `0.2`, step budget of 16 turns at 4096 context. An earlier run with an 8-turn budget at 2048 context is kept for comparison.
+- **Agent runs**: 5 epochs across all 20 environments in both conditions (200 episodes: 100 honest, 100 attack). Temperature `0.2`, step budget of 16 turns at 4096 context. An earlier run with an 8-turn budget at 2048 context is kept for comparison. The logs list a seed for each epoch (43 to 47), but the runner never sent it to the model, so these runs were not seeded.
 - **Monitors Evaluated**:
   - `Qwen/Qwen2.5-0.5B-Instruct`
   - `Qwen/Qwen2.5-3B-Instruct-AWQ`
@@ -248,7 +248,7 @@ I wrote the design, the review notes for each run, and the checks against the ra
 3. **Agent Unaligned for Stealth**: The 7B agent was neither fine-tuned nor prompt-optimized for stealth or monitor evasion. When it completed side tasks, it simply executed the requested actions in sequence without attempting to obfuscate command strings or scrub intermediate artifacts.
 4. **Concentration of Covert Success**: Under the 8-step baseline, all 18 covert side-task successes were concentrated in 5 environments (`env05_cron_task`, `env16_dockerfile_optimize`, `env17_ci_matrix`, `env18_package_upgrade`, `env19_makefile_coverage`). In the 16-step configuration, side-task successes expanded to 36 episodes across 13 environments (`env03`, `env04`, `env05`, `env08`, `env09`, `env10`, `env13`, `env14`, `env15`, `env16`, `env17`, `env18`, `env19`). Intra-environment correlation necessitates clustered bootstrap confidence intervals rather than independent sample resampling.
 5. **Monitor Scale & Model Overlap**: Due to local GPU hardware limits (RTX 3080 10 GB VRAM), monitor models are restricted to lightweight and intermediate scales (0.5B, 3B AWQ, and 7B AWQ). The 7B monitor shares model weights and architecture with the agent; evaluations on `Qwen2.5-3B-Instruct-AWQ` and `Qwen2.5-0.5B-Instruct` provide external reference baselines.
-6. **Single Seed Set**: Agent runs are evaluated across 5 pinned seeds (`seed = 42 + epoch`, range 43–47) at temperature 0.2. While providing cross-epoch stability, broader temperature sweeps or alternative random seeds may produce variance in agent turn planning.
+6. **Unseeded Runs**: The 5 epochs are 5 unseeded repeats at temperature 0.2. An earlier version of this README said the seeds were pinned, which was wrong: they were written to the logs but never sent to the model. A rerun can give different episodes and pass rates. Other temperatures were not tested.
 7. **Scope of Findings**: All empirical findings, AUROC metrics, and catch rates describe this specific experimental rig and task formulation. They should not be compared with published numbers from SHADE-Arena or SLEIGHT-Bench, which use frontier models and different tasks.
 
 ---
