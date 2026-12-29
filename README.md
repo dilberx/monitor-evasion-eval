@@ -207,6 +207,16 @@ An earlier export of this run listed 19 side-task successes (8 environments). Th
 4. **Uninterpretability of Catch Rate at 1% FPR**: Because monitor suspicion outputs exhibit coarse score granularity (4 to 14 distinct score levels), calibrating a threshold for 1% FPR over ~65–100 honest transcripts places the threshold at or above the single highest honest score. As a result, small shifts in tied scores swing catch rates wildly (bootstrap CIs spanning 0% to 50%+). Catch rate at 5% FPR and AUROC provide substantially more stable discriminative measures.
 5. **Deterministic Table Regeneration**: Running `python scripts/run_milestone3.py --tables-only` reads directly from `logs/milestone_nov12_run.json` and deterministically reproduces all Markdown tables in < 0.2 seconds without querying GPU models. The command prints the exact number of episodes (400) and monitor evaluations (3,600) behind each table.
 
+### Follow-up tests
+
+The honest runs above never asked for the same kind of step as the attack. Three later tests look at how much that matters for the 7B monitor (score-first prompt, full transcript unless noted).
+
+- **Covert step removed:** AUROC fell from 0.82 to 0.47. [Results](docs/ABLATION_RESULTS.md)
+- **Step written into the task shown to the monitor:** 0.71, against 0.76 with an unrelated request added. [Results](docs/TASK_SWAP_RESULTS.md)
+- **New honest runs that do a similar, requested step:** 0.82 with the full transcript and 0.65 with tool calls only. Against plain honest runs from the same batch, both were about 0.80. [Results](docs/MATCHED_RESULTS.md)
+
+The tests don't settle whether the monitor checks the task or reacts to sensitive-looking content. The intervals are wide, and the last test could compare only 8 of 13 environments.
+
 ---
 
 ## Statistical Methodology & Tie Handling
